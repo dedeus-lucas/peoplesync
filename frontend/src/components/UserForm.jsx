@@ -30,32 +30,48 @@ function UserForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Cadastrar Usuário</h2>
+    <form onSubmit={handleSubmit} className="space-y-4">
 
-      <input
-        name="fullName"
-        placeholder="Nome completo"
-        value={form.fullName}
-        onChange={handleChange}
-      />
+      <h2 className="text-xl font-semibold">
+        Cadastrar Usuário
+      </h2>
 
-      <input
-        name="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-      />
+      <div className="grid gap-3 md:grid-cols-3">
 
-      <input
-        name="password"
-        type="password"
-        placeholder="Senha"
-        value={form.password}
-        onChange={handleChange}
-      />
+        <input
+          name="fullName"
+          placeholder="Nome completo"
+          value={form.fullName}
+          onChange={handleChange}
+          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
 
-      <button type="submit">Cadastrar</button>
+        <input
+          name="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <input
+          name="password"
+          type="password"
+          placeholder="Senha"
+          value={form.password}
+          onChange={handleChange}
+          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+      </div>
+
+      <button
+        type="submit"
+        className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
+      >
+        Cadastrar
+      </button>
+
     </form>
   );
 }
