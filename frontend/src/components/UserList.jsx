@@ -4,13 +4,23 @@ import { getUsers } from "../services/api";
 function UserList() {
   const [users, setUsers] = useState([]);
 
-  useEffect(() => {
-    async function loadUsers() {
-      const data = await getUsers();
-      setUsers(data);
-    }
+  async function loadUsers() {
+    const data = await getUsers();
+    setUsers(data);
+  }
 
-    loadUsers();
+  useEffect(() => {
+    const init = async () => {
+      await loadUsers();
+    };
+
+    init();
+
+    window.addEventListener("userCreated", loadUsers);
+
+    return () => {
+      window.removeEventListener("userCreated", loadUsers);
+    };
   }, []);
 
   return (
@@ -25,7 +35,7 @@ function UserList() {
         {users.map(user => (
           <div
             key={user.id}
-            className="border border-gray-200 p-4 rounded-lg bg-gray-50 shadow-sm"
+            className="border border-gray-200 p-4 rounded-lg bg-gray-50 shadow-sm hover:shadow-md transition"
           >
             <p className="font-medium text-gray-800">
               {user.fullName}

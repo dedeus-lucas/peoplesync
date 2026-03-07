@@ -8,6 +8,8 @@ function UserForm() {
     password: ""
   });
 
+  const [success, setSuccess] = useState(false);
+
   function handleChange(e) {
     setForm({
       ...form,
@@ -20,7 +22,12 @@ function UserForm() {
 
     await createUser(form);
 
-    alert("Usuário cadastrado!");
+    // toast visual
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
+
+    // avisa lista para atualizar
+    window.dispatchEvent(new Event("userCreated"));
 
     setForm({
       fullName: "",
@@ -30,49 +37,59 @@ function UserForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <div>
 
-      <h2 className="text-xl font-semibold">
-        Cadastrar Usuário
-      </h2>
+      {success && (
+        <div className="mb-4 p-3 bg-green-100 text-green-700 rounded-md">
+          Usuário cadastrado com sucesso!
+        </div>
+      )}
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <form onSubmit={handleSubmit} className="space-y-4">
 
-        <input
-          name="fullName"
-          placeholder="Nome completo"
-          value={form.fullName}
-          onChange={handleChange}
-          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        <h2 className="text-xl font-semibold">
+          Cadastrar Usuário
+        </h2>
 
-        <input
-          name="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        <div className="grid gap-3 md:grid-cols-3">
 
-        <input
-          name="password"
-          type="password"
-          placeholder="Senha"
-          value={form.password}
-          onChange={handleChange}
-          className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+          <input
+            name="fullName"
+            placeholder="Nome completo"
+            value={form.fullName}
+            onChange={handleChange}
+            className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
-      </div>
+          <input
+            name="email"
+            placeholder="Email"
+            value={form.email}
+            onChange={handleChange}
+            className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
-      <button
-        type="submit"
-        className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
-      >
-        Cadastrar
-      </button>
+          <input
+            name="password"
+            type="password"
+            placeholder="Senha"
+            value={form.password}
+            onChange={handleChange}
+            className="border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
-    </form>
+        </div>
+
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
+        >
+          Cadastrar
+        </button>
+
+      </form>
+
+    </div>
   );
 }
 
