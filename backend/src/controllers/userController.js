@@ -1,21 +1,10 @@
-import { createUser, listUsers } from "../services/userService.js";
+import prisma from "../config/prisma.js";
 
-export async function registerUser(req, res) {
+export async function getAllUsers(req, res) {
   try {
-    const user = await createUser(req.body);
-
-    res.status(201).json(user);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to create user" });
-  }
-}
-
-export async function getUsers(req, res) {
-  try {
-    const users = await listUsers();
-
+    const users = await prisma.user.findMany();
     res.json(users);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch users" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 }
