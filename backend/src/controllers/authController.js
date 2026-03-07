@@ -30,6 +30,9 @@ export async function me(req, res) {
         id: true,
         fullName: true,
         email: true,
+        phone: true,
+        birthDate: true,
+        address: true,
       },
     });
 
