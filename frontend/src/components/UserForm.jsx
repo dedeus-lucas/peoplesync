@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createUser } from "../services/api";
 
 function UserForm() {
   const [form, setForm] = useState({
@@ -14,9 +15,18 @@ function UserForm() {
     });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    console.log(form);
+
+    await createUser(form);
+
+    alert("Usuário cadastrado!");
+
+    setForm({
+      fullName: "",
+      email: "",
+      password: ""
+    });
   }
 
   return (
@@ -26,12 +36,14 @@ function UserForm() {
       <input
         name="fullName"
         placeholder="Nome completo"
+        value={form.fullName}
         onChange={handleChange}
       />
 
       <input
         name="email"
         placeholder="Email"
+        value={form.email}
         onChange={handleChange}
       />
 
@@ -39,6 +51,7 @@ function UserForm() {
         name="password"
         type="password"
         placeholder="Senha"
+        value={form.password}
         onChange={handleChange}
       />
 
